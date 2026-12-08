@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import {
   AttendanceStatus,
   GENDERS,
-  type Unit,
 } from "@/lib/enums";
 import {
   ATTENDANCE_STATUS_LABELS,
@@ -27,7 +26,7 @@ import {
   type AttendancePdfFile,
 } from "@/lib/attendance/pdf";
 import { AttendancePdfPreview } from "./AttendancePdfPreview";
-import { UNIT_LABELS } from "@/lib/unit-colors";
+import { unitLabel } from "@/lib/unit-colors";
 import { GENDER_LABELS } from "@/lib/validations/member";
 import { memberHref } from "@/lib/return-path";
 import { UnitBadge } from "@/components/ui/UnitBadge";
@@ -357,7 +356,7 @@ export function AttendanceMarkPanel({
           <p className="text-sm text-slate-500">
             {format(parseISO(dateKey), "EEEE, MMMM d, yyyy")}
             {unitFilter !== "all"
-              ? ` · ${UNIT_LABELS[unitFilter as Unit] ?? unitFilter}`
+              ? ` · ${unitLabel(unitFilter)}`
               : " · All units"}
           </p>
         </div>
@@ -411,8 +410,8 @@ export function AttendanceMarkPanel({
         />
       )}
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-xl border border-slate-200">
+      <div className="grid gap-4 lg:grid-cols-3">
+        <div className="overflow-hidden rounded-xl border border-slate-200 lg:col-span-2">
           <button
             type="button"
             onClick={() => setShowByUnit((open) => !open)}
@@ -432,21 +431,25 @@ export function AttendanceMarkPanel({
             </span>
           </button>
           {showByUnit && (
-            <div className="divide-y divide-slate-100 border-t border-slate-100">
-              {byUnit.map((u) => (
-                <button
-                  key={u.unit}
-                  type="button"
-                  onClick={() => onSelectUnit(u.unit)}
-                  className="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-sm hover:bg-slate-50"
-                >
-                  <span className="font-medium text-slate-800">{u.label}</span>
-                  <span className="text-xs tabular-nums text-slate-600">
-                    {formatPaRate(u)}
-                  </span>
-                </button>
-              ))}
-              <div className="flex items-center justify-between gap-3 bg-slate-50 px-3 py-2.5 text-sm font-semibold">
+            <div className="border-t border-slate-100 p-3">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                {byUnit.map((u) => (
+                  <button
+                    key={u.unit}
+                    type="button"
+                    onClick={() => onSelectUnit(u.unit)}
+                    className="flex min-h-[3.25rem] flex-col items-start justify-center rounded-xl border border-slate-200 bg-white px-3 py-2 text-left hover:border-slate-300 hover:bg-slate-50"
+                  >
+                    <span className="text-sm font-semibold leading-snug text-slate-800 break-words">
+                      {u.label}
+                    </span>
+                    <span className="mt-0.5 text-xs tabular-nums text-slate-600">
+                      {formatPaRate(u)}
+                    </span>
+                  </button>
+                ))}
+              </div>
+              <div className="mt-2 flex items-center justify-between gap-3 rounded-xl bg-slate-50 px-3 py-2.5 text-sm font-semibold">
                 <span className="text-slate-800">Total</span>
                 <span className="text-xs tabular-nums text-slate-700">
                   {formatPaRate(totals)}

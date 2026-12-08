@@ -1,4 +1,4 @@
-import { UNIT_LABELS, UNIT_SWATCH } from "@/lib/unit-colors";
+import { FALLBACK_SWATCH, unitLabel, UNIT_SWATCH } from "@/lib/unit-colors";
 import type { Unit } from "@/lib/enums";
 import { cn } from "@/lib/utils";
 
@@ -10,8 +10,8 @@ export function UnitBadge({
   className?: string;
 }) {
   const u = unit as Unit;
-  const swatch = UNIT_SWATCH[u] ?? UNIT_SWATCH.Unit1;
-  const label = UNIT_LABELS[u] ?? unit;
+  const swatch = UNIT_SWATCH[u] ?? FALLBACK_SWATCH;
+  const label = unitLabel(String(unit));
 
   return (
     <span

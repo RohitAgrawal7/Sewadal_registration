@@ -1,6 +1,6 @@
 import { AttendanceStatus } from "@/lib/enums";
 import type { Unit } from "@/lib/enums";
-import { UNIT_LABELS } from "@/lib/unit-colors";
+import { ALL_UNITS, UNIT_LABELS } from "@/lib/unit-colors";
 import { Gender } from "@/lib/enums";
 
 export type DaySummary = {
@@ -106,8 +106,7 @@ export function summarizeStatuses(
 export function groupByUnit(
   rows: MemberAttendanceRow[]
 ): UnitAttendanceBreakdown[] {
-  const units: Unit[] = ["Unit1", "Unit2", "Unit3", "Unit4"];
-  return units.map((unit) => {
+  return ALL_UNITS.map((unit) => {
     const unitRows = rows.filter((r) => r.unit === unit);
     const totals = summarizeStatuses(
       unitRows.map((r) => r.status),

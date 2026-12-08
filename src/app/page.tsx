@@ -5,24 +5,17 @@ import { QuickStatsRow } from "@/components/stats/QuickStatsRow";
 import { MemberTable } from "@/components/members/MemberTable";
 import { DbLoadError } from "@/components/ui/DbLoadError";
 import { publicDbError } from "@/lib/db/helpers";
-import type { Unit } from "@/lib/enums";
+import { emptyUnitCounts } from "@/lib/unit-colors";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
-
-const EMPTY_BY_UNIT: Record<Unit, number> = {
-  Unit1: 0,
-  Unit2: 0,
-  Unit3: 0,
-  Unit4: 0,
-};
 
 export default async function DashboardPage() {
   let loadError: string | null = null;
   let stats: Awaited<ReturnType<typeof getDashboardStats>> = {
     total: 0,
     active: 0,
-    byUnit: { ...EMPTY_BY_UNIT },
+    byUnit: emptyUnitCounts(),
     newThisMonth: 0,
     totalSessions: 0,
     members: [],

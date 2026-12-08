@@ -18,9 +18,10 @@ import {
 import { AttendancePdfPreview } from "./AttendancePdfPreview";
 import { formatPaRate } from "@/lib/attendance/stats";
 import { todayKey } from "@/lib/attendance/date-utils";
-import { ALL_UNITS, UNIT_LABELS, unitChipStyle } from "@/lib/unit-colors";
-import { orgSettings } from "@/lib/org-settings";
+import { ALL_UNITS, unitLabel } from "@/lib/unit-colors";
 import { cn } from "@/lib/utils";
+import { UnitSelectGrid } from "@/components/members/LocationUnitBrowser";
+import { orgSettings } from "@/lib/org-settings";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { DbLoadError } from "@/components/ui/DbLoadError";
@@ -307,34 +308,27 @@ export function AttendanceClient({
         )}
       </div>
 
-      <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 scrollbar-thin sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
-        <button
-          type="button"
-          onClick={() => loadSlice({ dateKey, unit: "all", year, month })}
-          className={cn(
-            "shrink-0 rounded-full border px-3 py-1.5 text-sm font-semibold transition",
-            unit === "all"
-              ? "border-slate-900 bg-slate-900 text-white"
-              : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
-          )}
-        >
-          All units
-        </button>
-        {ALL_UNITS.map((u) => {
-          const active = unit === u;
-          return (
-            <button
-              key={u}
-              type="button"
-              onClick={() => loadSlice({ dateKey, unit: u, year, month })}
-              style={unitChipStyle(u, active)}
-              className="shrink-0 rounded-full border-2 px-3 py-1.5 text-sm font-semibold transition"
-            >
-              {UNIT_LABELS[u]}
-            </button>
-          );
-        })}
-      </div>
+      <section className="rounded-2xl border border-sky-200/80 bg-gradient-to-br from-sky-50 via-white to-amber-50 p-4 shadow-sm sm:p-5">
+        <div className="mb-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-800/80">
+            {orgSettings.locationName}
+          </p>
+          <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-900">
+            {ALL_UNITS.length} units
+          </h2>
+          <p className="mt-1 max-w-3xl text-sm leading-relaxed text-slate-600">
+            Every unit is listed below. Pick one to filter the calendar and
+            today&apos;s attendance. The full name stays visible on each card.
+          </p>
+        </div>
+        <UnitSelectGrid
+          includeAll
+          value={unit}
+          onChange={(next) =>
+            loadSlice({ dateKey, unit: next, year, month })
+          }
+        />
+      </section>
 
       <div className="grid items-start gap-6 xl:grid-cols-2">
         <div className="space-y-5">
@@ -342,6 +336,11 @@ export function AttendanceClient({
             year={year}
             month={month}
             selectedDateKey={dateKey}
+            filterLabel={
+              unit === "all"
+                ? `All ${ALL_UNITS.length} units`
+                : unitLabel(unit)
+            }
             dayMap={dayMap}
             onSelectDate={(key) => {
               const d = parseISO(key);
@@ -479,13 +478,13 @@ export function AttendanceClient({
                   title={`Period totals · ${rangeData.sessionCount} session(s) · ${rangeData.memberCount} members`}
                 />
 
-                <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {rangeData.byUnit.map((u) => (
                     <div
                       key={u.unit}
-                      className="rounded-xl border border-slate-200 bg-slate-50/70 px-3 py-2.5"
+                      className="rounded-xl border border-slate-200 bg-white px-3 py-2.5"
                     >
-                      <p className="text-sm font-semibold text-slate-800">
+                      <p className="text-sm font-semibold leading-snug text-slate-800 break-words">
                         {u.label}
                       </p>
                       <p className="mt-1 text-xs tabular-nums text-slate-600">

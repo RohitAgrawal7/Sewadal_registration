@@ -54,7 +54,7 @@ function ListsIndexBody() {
         >
           {orgSettings.locationName}
         </Link>{" "}
-        to see its 4 units.
+        to see all {ALL_UNITS.length} units.
       </p>
     </>
   );
@@ -107,12 +107,9 @@ function ListsLocationBody() {
 
       <UnitPickGrid
         counts={unitCounts(members)}
-        hrefs={{
-          Unit1: listsUnitPath("Unit1"),
-          Unit2: listsUnitPath("Unit2"),
-          Unit3: listsUnitPath("Unit3"),
-          Unit4: listsUnitPath("Unit4"),
-        }}
+        hrefs={Object.fromEntries(
+          ALL_UNITS.map((unit) => [unit, listsUnitPath(unit)])
+        )}
       />
 
       <MemberTable members={members} showAll />

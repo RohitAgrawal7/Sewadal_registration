@@ -20,6 +20,7 @@ export function AttendanceCalendar({
   year,
   month,
   selectedDateKey,
+  filterLabel,
   dayMap,
   onSelectDate,
   onChangeMonth,
@@ -27,6 +28,7 @@ export function AttendanceCalendar({
   year: number;
   month: number;
   selectedDateKey: string;
+  filterLabel?: string;
   dayMap: Record<string, DaySummary>;
   onSelectDate: (dateKey: string) => void;
   onChangeMonth: (year: number, month: number) => void;
@@ -52,6 +54,11 @@ export function AttendanceCalendar({
         <div>
           <h2 className="text-sm font-bold text-slate-900">Calendar</h2>
           <p className="text-xs text-slate-500">Select a date to mark attendance</p>
+          {filterLabel && (
+            <p className="mt-1 text-xs font-semibold leading-snug text-slate-800">
+              {filterLabel}
+            </p>
+          )}
         </div>
         <div className="flex items-center gap-1.5">
           <Button type="button" variant="outline" size="sm" onClick={goPrev}>

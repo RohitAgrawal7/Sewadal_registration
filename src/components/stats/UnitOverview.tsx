@@ -5,7 +5,8 @@ import {
   formatAverageTenureDays,
 } from "@/lib/dates";
 import { countDemographics } from "@/lib/member-stats";
-import { ALL_UNITS, UNIT_COLORS, UNIT_LABELS } from "@/lib/unit-colors";
+import { ALL_UNITS, UNIT_COLORS, unitParts } from "@/lib/unit-colors";
+import { orgSettings } from "@/lib/org-settings";
 import { cn } from "@/lib/utils";
 import { DemographicBreakdown } from "./DemographicBreakdown";
 
@@ -19,19 +20,20 @@ export function UnitOverview({
       <div className="mb-4 flex items-end justify-between gap-3">
         <div>
           <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
-            Unit overview
+            {orgSettings.locationName}
           </h2>
           <p className="mt-0.5 text-sm text-slate-500">
-            Headcount by Male / Female / Child, plus average tenure
+            {ALL_UNITS.length} units · headcount by Male / Female / Child, plus average tenure
           </p>
         </div>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {ALL_UNITS.map((unit) => {
           const unitMembers = members.filter((m) => m.unit === unit);
           const demos = countDemographics(unitMembers);
           const avgDays = averageTenureDays(unitMembers);
           const colors = UNIT_COLORS[unit];
+          const parts = unitParts(unit);
 
           return (
             <div
@@ -43,8 +45,11 @@ export function UnitOverview({
             >
               <div className={cn("absolute inset-x-0 top-0 h-1", colors.bg)} />
               <div className="flex items-start justify-between gap-2">
-                <h3 className={cn("text-base font-bold", colors.text)}>
-                  {UNIT_LABELS[unit]}
+                <h3 className={cn("min-w-0 text-base font-bold leading-snug", colors.text)}>
+                  <span className="block text-[11px] font-bold tracking-wide opacity-80">
+                    {parts.code}
+                  </span>
+                  <span className="block break-words">{parts.name}</span>
                 </h3>
                 <span
                   className={cn(

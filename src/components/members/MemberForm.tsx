@@ -14,16 +14,17 @@ import {
   MembershipStatus,
   type Unit,
 } from "@/lib/enums";
-import { ALL_UNITS, UNIT_LABELS, unitChipStyle } from "@/lib/unit-colors";
+import { DEFAULT_UNIT, UNIT_LABELS } from "@/lib/unit-colors";
 import { orgSettings } from "@/lib/org-settings";
 import { computeAge } from "@/lib/dates";
-import { cn, formatDateInput, parseDateInput } from "@/lib/utils";
+import { formatDateInput, parseDateInput } from "@/lib/utils";
 import { createMember, updateMember } from "@/lib/members/actions";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
 import { Button } from "@/components/ui/Button";
 import { UnitReassignDialog } from "@/components/members/UnitReassignDialog";
+import { UnitSelectGrid } from "@/components/members/LocationUnitBrowser";
 import {
   BLOOD_GROUPS,
   QUALIFICATIONS,
@@ -63,7 +64,7 @@ function emptyMemberValues(
     country: orgSettings.defaultCountry,
     emergencyContactName: "",
     emergencyContactPhone: "",
-    unit: "Unit1",
+    unit: DEFAULT_UNIT,
     unitAssignedDate: today,
     role: "",
     sewaRole: "Sewadal",
@@ -441,26 +442,11 @@ export function MemberForm({
               control={control}
               name="unit"
               render={({ field }) => (
-                <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-thin sm:flex-wrap sm:overflow-visible">
-                  {ALL_UNITS.map((u) => {
-                    const selected = field.value === u;
-                    return (
-                      <button
-                        key={u}
-                        type="button"
-                        disabled={lockUnit}
-                        onClick={() => field.onChange(u)}
-                        className={cn(
-                          "shrink-0 rounded-full border-2 px-3 py-1.5 text-sm font-semibold transition",
-                          lockUnit && "cursor-default opacity-80"
-                        )}
-                        style={unitChipStyle(u, selected)}
-                      >
-                        {UNIT_LABELS[u]}
-                      </button>
-                    );
-                  })}
-                </div>
+                <UnitSelectGrid
+                  value={field.value}
+                  disabled={lockUnit}
+                  onChange={(unit) => field.onChange(unit)}
+                />
               )}
             />
           </FormRow>

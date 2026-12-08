@@ -1,7 +1,8 @@
 import type { Unit } from "@/lib/enums";
 import type { MemberWithDerived } from "@/lib/dates";
 import { countDemographics } from "@/lib/member-stats";
-import { ALL_UNITS, UNIT_COLORS, UNIT_LABELS } from "@/lib/unit-colors";
+import { ALL_UNITS, UNIT_COLORS, unitParts } from "@/lib/unit-colors";
+import { orgSettings } from "@/lib/org-settings";
 import { cn } from "@/lib/utils";
 import { DemographicBreakdown } from "./DemographicBreakdown";
 
@@ -32,7 +33,7 @@ function StatCard({
       )}
       <p
         className={cn(
-          "pl-1 text-[11px] font-semibold uppercase tracking-wide",
+          "pl-1 text-[11px] font-semibold uppercase leading-snug tracking-wide break-words",
           labelClass ?? "text-slate-500"
         )}
       >
@@ -71,7 +72,7 @@ export function QuickStatsRow({
         <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500">
           Quick stats
         </h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-7">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <StatCard
             label="Total members"
             value={total}
@@ -88,20 +89,6 @@ export function QuickStatsRow({
             surface="border-amber-200 bg-gradient-to-br from-amber-50 via-white to-orange-100/60"
             labelClass="text-amber-800"
           />
-          {ALL_UNITS.map((u) => (
-            <StatCard
-              key={u}
-              label={UNIT_LABELS[u]}
-              value={byUnit[u]}
-              accent={UNIT_COLORS[u].text}
-              barClass={UNIT_COLORS[u].bg}
-              surface={cn(
-                UNIT_COLORS[u].border,
-                "bg-gradient-to-br from-white",
-                UNIT_COLORS[u].soft
-              )}
-            />
-          ))}
           <StatCard
             label="New this month"
             value={newThisMonth}
@@ -110,6 +97,35 @@ export function QuickStatsRow({
             surface="border-stone-300 bg-gradient-to-br from-stone-50 via-white to-amber-100/70"
             labelClass="text-stone-700"
           />
+        </div>
+      </div>
+
+      <div>
+        <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-500">
+          {orgSettings.locationName}
+        </h2>
+        <p className="mt-0.5 text-sm text-slate-500">
+          {ALL_UNITS.length} units
+        </p>
+        <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+          {ALL_UNITS.map((u) => {
+            const parts = unitParts(u);
+            return (
+              <StatCard
+                key={u}
+                label={`${parts.code}-${parts.name}`}
+                value={byUnit[u]}
+                accent={UNIT_COLORS[u].text}
+                labelClass={cn("normal-case tracking-normal", UNIT_COLORS[u].text)}
+                barClass={UNIT_COLORS[u].bg}
+                surface={cn(
+                  UNIT_COLORS[u].border,
+                  "bg-gradient-to-br from-white",
+                  UNIT_COLORS[u].soft
+                )}
+              />
+            );
+          })}
         </div>
       </div>
 

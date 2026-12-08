@@ -2,6 +2,7 @@ import { readyPrisma } from "@/lib/prisma";
 import { withDerived, type MemberAttendanceStats } from "@/lib/dates";
 import type { Unit } from "@/lib/enums";
 import { MembershipStatus, UNITS, MEMBERSHIP_STATUSES } from "@/lib/enums";
+import { emptyUnitCounts } from "@/lib/unit-colors";
 import { startOfMonth, endOfMonth } from "date-fns";
 import type { Member } from "@/generated/prisma";
 import { withDbRetry } from "@/lib/db/helpers";
@@ -77,12 +78,7 @@ export async function getDashboardStats() {
     const monthStart = startOfMonth(now);
     const monthEnd = endOfMonth(now);
 
-    const byUnit: Record<Unit, number> = {
-      Unit1: 0,
-      Unit2: 0,
-      Unit3: 0,
-      Unit4: 0,
-    };
+    const byUnit = emptyUnitCounts();
 
     let active = 0;
     let newThisMonth = 0;

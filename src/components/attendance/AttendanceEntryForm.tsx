@@ -8,9 +8,8 @@ import {
   AttendanceStatus,
   Gender,
   GENDERS,
-  Unit,
 } from "@/lib/enums";
-import { ALL_UNITS, UNIT_LABELS } from "@/lib/unit-colors";
+import { ALL_UNITS, DEFAULT_UNIT, UNIT_LABELS } from "@/lib/unit-colors";
 import { GENDER_LABELS } from "@/lib/validations/member";
 import {
   markMemberPresent,
@@ -165,7 +164,7 @@ export function AttendanceEntryForm({
   const [phone, setPhone] = useState("");
   const [age, setAge] = useState("");
   const [address, setAddress] = useState("");
-  const [unit, setUnit] = useState<string>(Unit.Unit1);
+  const [unit, setUnit] = useState<string>(DEFAULT_UNIT);
   const [status, setStatus] = useState<AttendanceStatus>(
     AttendanceStatus.Present
   );
@@ -218,7 +217,7 @@ export function AttendanceEntryForm({
     setPhone("");
     setAge("");
     setAddress("");
-    setUnit(Unit.Unit1);
+    setUnit(DEFAULT_UNIT);
     setStatus(AttendanceStatus.Present);
   }
 
